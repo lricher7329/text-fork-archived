@@ -19,8 +19,11 @@ export const inputRegex = /(?<!`)`([^`]+)`(?!`)/
 export const pasteRegex = /(?<!`)`([^`]+)`(?!`)/g
 
 const Code = TipTapCode.extend({
-	// List all enabled marks except 'code' and 'link' (issue #4900)
-	excludes: 'em strike strong underline',
+	// Tiptap's code mark excludes every other mark. Markdown lets links (issue #4900) and
+	// emphasis, strong, strikethrough and underline wrap inline code, so only exclude another
+	// code mark. Excluding emphasis or strong split `**`x` text**` into `` `x` **text** ``
+	// on save, and left the strong text starting with whitespace.
+	excludes: 'code',
 
 	addInputRules() {
 		return [

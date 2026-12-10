@@ -40,3 +40,24 @@ describe('Text wrapped across lines inside a mark keeps all its words', () => {
 		expect(out).toMatch(/b ?\nc/)
 	})
 })
+
+describe('Marks around inline code survive a round trip', () => {
+	test.each([
+		['bold that starts with a code span', '**`main` is clean in this respect today**, measured by scanning.'],
+		['bold with a code span in the middle', "**Record's `provision.py` adds only its own host rules**."],
+		['bold that ends with a code span', '**Writing `canonical_signals` but not `cleaned_signals`.** Both are required.'],
+		['emphasis', '*`main` is clean* today'],
+		['strong', '**`main` is clean** today'],
+		['strong and emphasis', '***`main` is clean*** today'],
+		['strikethrough', '~~`main` is clean~~ today'],
+		['strong around code only', 'see **`main`** today'],
+		['link inside strong', '**see [`main`](https://example.org) today**'],
+	])('%s', (_name, md) => {
+		expect(markdownThroughEditor(md)).toBe(md)
+	})
+
+	test('code span in a table header cell', () => {
+		const md = '| key | of them outside `t()`/`i18nKey` |\n|-----|-------------------------------|\n| a   | 1                             |'
+		expect(markdownThroughEditor(md)).toContain('`t()`/`i18nKey`')
+	})
+})
