@@ -21,7 +21,8 @@
     "test:cypress": "cd cypress && ./runLocal.sh run",
     "test:cypress:open": "cd cypress && ./runLocal.sh open",
     "ts:check": "vue-tsc",
-    "watch": "NODE_ENV=development NODE_OPTIONS='--max-old-space-size=8192' vite --mode development build --watch"
+    "watch": "NODE_ENV=development NODE_OPTIONS='--max-old-space-size=8192' vite --mode development build --watch",
+    "postinstall": "patch-package"
   },
   "browserslist": [
     "extends @nextcloud/browserslist-config"
@@ -128,6 +129,7 @@
     "eslint-plugin-cypress": "^7.2.0",
     "identity-obj-proxy": "^3.0.0",
     "jsdom": "^31.0.1",
+    "patch-package": "8.0.1",
     "prosemirror-schema-basic": "^1.2.5",
     "prosemirror-test-builder": "^1.1.1",
     "rollup-plugin-webpack-stats": "^4.0.3",

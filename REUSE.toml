@@ -46,3 +46,9 @@ path = ["img/app-dark.svg", "img/app.png", "img/app.svg", "img/screenshots/**"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2019-2024 Nextcloud GmbH and Nextcloud contributors"
 SPDX-License-Identifier = "AGPL-3.0-or-later"
+
+[[annotations]]
+path = ["patches/prosemirror-markdown+*.patch"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2015-2024 Marijn Haverbeke and others"
+SPDX-License-Identifier = "MIT"

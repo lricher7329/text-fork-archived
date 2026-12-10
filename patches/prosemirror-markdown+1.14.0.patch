@@ -1,0 +1,44 @@
+diff --git a/node_modules/prosemirror-markdown/dist/index.cjs b/node_modules/prosemirror-markdown/dist/index.cjs
+index 09c0298..38d5530 100644
+--- a/node_modules/prosemirror-markdown/dist/index.cjs
++++ b/node_modules/prosemirror-markdown/dist/index.cjs
+@@ -860,7 +860,7 @@ var MarkdownSerializerState = function () {
+         var leading = trailing;
+         trailing = "";
+         if (node && node.isText && marks.length > keep && ((_a = _this2.getMark(marks[marks.length - 1].type.name)) === null || _a === void 0 ? void 0 : _a.expelEnclosingWhitespace)) {
+-          var _exec = /^(\s*)(.*)$/m.exec(node.text),
++          var _exec = /^(\s*)([\s\S]*)$/.exec(node.text),
+             _exec2 = _slicedToArray(_exec, 3),
+             _ = _exec2[0],
+             lead = _exec2[1],
+@@ -875,7 +875,7 @@ var MarkdownSerializerState = function () {
+           var _mark2 = marks[_i2];
+           if (!((_b = _this2.getMark(_mark2.type.name)) === null || _b === void 0 ? void 0 : _b.expelEnclosingWhitespace)) break;
+           if (!_this2.isMarkAhead(parent, index + 1, _mark2)) {
+-            var _exec3 = /^(.*?)(\s*)$/m.exec(node.text),
++            var _exec3 = /^([\s\S]*?)(\s*)$/.exec(node.text),
+               _exec4 = _slicedToArray(_exec3, 3),
+               _2 = _exec4[0],
+               _rest = _exec4[1],
+diff --git a/node_modules/prosemirror-markdown/dist/index.js b/node_modules/prosemirror-markdown/dist/index.js
+index cee6b17..1d85e0c 100644
+--- a/node_modules/prosemirror-markdown/dist/index.js
++++ b/node_modules/prosemirror-markdown/dist/index.js
+@@ -759,7 +759,7 @@ class MarkdownSerializerState {
+             // If whitespace has to be expelled from the node, adjust
+             // leading and trailing accordingly.
+             if (node && node.isText && marks.length > keep && ((_a = this.getMark(marks[marks.length - 1].type.name)) === null || _a === void 0 ? void 0 : _a.expelEnclosingWhitespace)) {
+-                let [_, lead, rest] = /^(\s*)(.*)$/m.exec(node.text);
++                let [_, lead, rest] = /^(\s*)([\s\S]*)$/.exec(node.text);
+                 if (lead) {
+                     leading += lead;
+                     node = rest ? node.withText(rest) : null;
+@@ -773,7 +773,7 @@ class MarkdownSerializerState {
+                     if (!((_b = this.getMark(mark.type.name)) === null || _b === void 0 ? void 0 : _b.expelEnclosingWhitespace))
+                         break;
+                     if (!this.isMarkAhead(parent, index + 1, mark)) {
+-                        let [_, rest, trail] = /^(.*?)(\s*)$/m.exec(node.text);
++                        let [_, rest, trail] = /^([\s\S]*?)(\s*)$/.exec(node.text);
+                         if (trail) {
+                             trailing = trail;
+                             node = rest ? node.withText(rest) : null;
