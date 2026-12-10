@@ -4,6 +4,7 @@
  */
 
 import { describe, expect, test } from 'vitest'
+import { withFinalNewline } from '../../extensions/Markdown.ts'
 import { markdownThroughEditor, markdownThroughEditorHtml } from '../testHelpers/markdown.js'
 
 // Whitespace moved outside a mark must not take the rest of a multi-line text node with it.
@@ -59,5 +60,21 @@ describe('Marks around inline code survive a round trip', () => {
 	test('code span in a table header cell', () => {
 		const md = '| key | of them outside `t()`/`i18nKey` |\n|-----|-------------------------------|\n| a   | 1                             |'
 		expect(markdownThroughEditor(md)).toContain('`t()`/`i18nKey`')
+	})
+})
+
+describe('Saved Markdown files end with one newline', () => {
+	test.each([
+		['adds a missing newline', '# Title\n\nText', '# Title\n\nText\n'],
+		['keeps a single newline', '# Title\n\nText\n', '# Title\n\nText\n'],
+		['collapses several newlines', '# Title\n\nText\n\n\n', '# Title\n\nText\n'],
+		['leaves an empty document empty', '', ''],
+	])('%s', (_name, input, expected) => {
+		expect(withFinalNewline(input)).toBe(expected)
+	})
+
+	test('a document saved through the editor keeps its final newline', () => {
+		const md = '# Title\n\nSome text.\n'
+		expect(withFinalNewline(markdownThroughEditor(md))).toBe(md)
 	})
 })

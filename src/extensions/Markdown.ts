@@ -176,6 +176,18 @@ const Markdown = Extension.create({
 })
 
 /**
+ * End Markdown that is saved as a file with exactly one newline, as text files and Git
+ * expect. Serializing a document returns no trailing newline, so every save used to drop
+ * the file's final newline. An empty document stays empty.
+ *
+ * @param markdown serialized document
+ */
+function withFinalNewline(markdown: string): string {
+	const body = markdown.replace(/\n+$/, '')
+	return body === '' ? '' : body + '\n'
+}
+
+/**
  * Create a markdown serializer based on the schema
  *
  * @param schema
@@ -317,5 +329,5 @@ function convertNames(specs: NodeSerializerSpecs | MarkSerializerSpecs) {
 	return Object.fromEntries(Object.entries(specs).map(([name, value]) => [convert(name), value]))
 }
 
-export { createMarkdownSerializer }
+export { createMarkdownSerializer, withFinalNewline }
 export default Markdown

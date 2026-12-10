@@ -123,7 +123,7 @@ import {
 	createRichEditor,
 	serializePlainText,
 } from './../EditorFactory.ts'
-import { createMarkdownSerializer } from './../extensions/Markdown.js'
+import { createMarkdownSerializer, withFinalNewline } from './../extensions/Markdown.js'
 import markdownit from './../markdownit/index.ts'
 import isMobile from './../mixins/isMobile.js'
 import AttachmentResolver from './../services/AttachmentResolver.js'
@@ -317,7 +317,7 @@ export default defineComponent({
 		const { setEditable, updateUser } = useEditorMethods(editor)
 
 		const serialize = isRichEditor
-			? () => createMarkdownSerializer(editor.schema).serialize(editor.state.doc)
+			? () => withFinalNewline(createMarkdownSerializer(editor.schema).serialize(editor.state.doc))
 			: () => serializePlainText(editor.state.doc)
 
 		const { document, saveService } = provideSaveService(
